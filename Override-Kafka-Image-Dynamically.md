@@ -73,3 +73,10 @@ spec:
     - name: IMAGE_KAFKA
       value: quay.io/lukchen/kafka@sha256:IMAGE_HASH_IN_QUAY
 ```
+
+The zk and kafka pods should have rolling update now
+
+Note: If you found the ZK and kafka pods don't have rolling update after the subscription editing, try to delete the strimzi operation. ex:
+```
+kubectl delete pod strimzi-cluster-operator.v0.26.0-9-65889d76f4-m85bl -n redhat-managed-kafka-operator
+```
