@@ -76,7 +76,7 @@ spec:
 
 The zk and kafka pods should have rolling update now
 
-Note: If you found the ZK and kafka pods don't have rolling update after the subscription editing, try to delete the strimzi operation. ex:
+Note: If you found the ZK and kafka pods don't have rolling update after the subscription editing, try to delete the strimzi operation and edit again. ex:
 ```
 kubectl delete pod strimzi-cluster-operator.v0.26.0-9-65889d76f4-m85bl -n redhat-managed-kafka-operator
 ```
