@@ -55,6 +55,7 @@ podman tag NEW_IMAGE_ID quay.io/lukchen/kafka:rhosak
 ```
 podman login quay.io
 podman push quay.io/lukchen/kafka:rhosak
+IMAGE_HASH_IN_QUAY
 ```
 
 ## Overriding the kafka image
@@ -70,5 +71,5 @@ spec:
     env:
     # add a IMAGE_KAFKA env key and value point to the image postion created above
     - name: IMAGE_KAFKA
-      value: quay.io/lukchen/kafka@sha256:NEW_IMAGE_ID
+      value: quay.io/lukchen/kafka@sha256:IMAGE_HASH_IN_QUAY
 ```
