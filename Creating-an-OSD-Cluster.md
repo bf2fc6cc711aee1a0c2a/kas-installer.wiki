@@ -40,10 +40,11 @@ The expiry time stamp is an ISO 8601 timestamp at second precision. So when prov
 `ocm post /api/clusters_mgmt/v1/clusters --body=cluster.json`
 
 ## hibernating
-Please remember to hibernate your own cluster after you log off, to avoid it keeping charging us while you're not using it.
 `ocm hibernate cluster <CLUSTER_NAE|CLUSTER_ID>`
+
+Please remember to hibernate your own cluster after you log off, to avoid it keeping charging us while you're not using it.
 
 ## resuming
 `ocm resume cluster <CLUSTER_NAME|CLUSTER_ID>`
 
-The strimzi & fleet shard operators often exhibit issues after the cluster is resumed. If you see issues after resuming restart the the operator pods.  
+The strimzi & fleet shard operators often exhibit issues after the cluster is resumed. If you see issues after resuming, restart the the operator pods.  
