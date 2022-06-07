@@ -32,7 +32,11 @@ Cluster definition:
 }
 ```
 The expiry time stamp is an ISO 8601 timestamp at second precision. So when provisioning on a Monday morning I do
-`SOURCE_JSON=ocm/cluster.json DESTINATION_JSON=${SOURCE_JSON} jq ".expiration_timestamp = \"$(date --iso-8601=seconds -d '+4 days')\"" ${SOURCE_JSON} > "${tmp}" && mv ${tmp} ${DESTINATION_JSON}`
+```sh
+SOURCE_JSON=ocm/cluster.json \
+DESTINATION_JSON=${SOURCE_JSON} \ 
+jq ".expiration_timestamp = \"$(date --iso-8601=seconds -d '+4 days')\"" ${SOURCE_JSON} > "${tmp}" && mv ${tmp} ${DESTINATION_JSON}
+```
 
 * [delorean](https://github.com/integr8ly/delorean) 
 `make ocm/cluster/create`
@@ -40,7 +44,7 @@ The expiry time stamp is an ISO 8601 timestamp at second precision. So when prov
 `ocm post /api/clusters_mgmt/v1/clusters --body=cluster.json`
 
 ## hibernating
-`ocm hibernate cluster <CLUSTER_NAE|CLUSTER_ID>`
+`ocm hibernate cluster <CLUSTER_NAME|CLUSTER_ID>`
 
 Please remember to hibernate your own cluster after you log off, to avoid it keeping charging us while you're not using it.
 
