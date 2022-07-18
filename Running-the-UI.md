@@ -1,3 +1,7 @@
+## Prerequisites
+
+*On a Mac*, use podman 4.1.  The default VM size (2048Mi/1cpu) is known to be inadequate. `8192Mi/4cpus` is known to work, smaller configurations untested.
+
 ## Configuration
 1. **Temporary**, until [kas-fleet-manager PR #1175](https://github.com/bf2fc6cc711aee1a0c2a/kas-fleet-manager/pull/1175) is merged, the following must be configured in `kas-installer.env` to run the changes available in the PR.
     ```shell
