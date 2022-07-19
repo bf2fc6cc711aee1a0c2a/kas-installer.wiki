@@ -3,14 +3,6 @@
 *On a Mac*, use podman 4.1.  The default VM size (2048Mi/1cpu) is known to be inadequate. `8192Mi/4cpus` is known to work, smaller configurations untested.
 
 ## Configuration
-1. **Temporary**, until [kas-fleet-manager PR #1175](https://github.com/bf2fc6cc711aee1a0c2a/kas-fleet-manager/pull/1175) is merged, the following must be configured in `kas-installer.env` to run the changes available in the PR.
-    ```shell
-    KAS_FLEET_MANAGER_GIT_URL='git@github.com:MikeEdgar/kas-fleet-manager.git'
-    KAS_FLEET_MANAGER_GIT_REF='7a5197129c9058497f3fb46536ab8f907705fc98'
-    KAS_FLEET_MANAGER_IMAGE_BUILD='true'
-    KAS_FLEET_MANAGER_IMAGE_REPOSITORY="${USER}/kas-fleet-manager"
-    KAS_FLEET_MANAGER_IMAGE_TAG='latest'
-    ```
 1. Prior to running the UI, the `kas-installer.env` file must be configured to use the `redhat_sso` `SSO_PROVIDER_TYPE` and a client ID and secret must be set.
 
     ```shell
