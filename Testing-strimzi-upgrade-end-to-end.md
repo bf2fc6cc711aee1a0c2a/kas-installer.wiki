@@ -6,7 +6,9 @@ By default, fleetmanager will always chose the latest strimzi when a new kafka i
 
 You can then create an instance:
 
+```
 rhoas  kafka create --bypass-checks --provider aws --region us-east-1 --name foobar
+```
 
 Check the component versions are as you expect:
 
