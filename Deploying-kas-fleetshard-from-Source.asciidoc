@@ -1,0 +1,10 @@
+A custom build of kas-fleetshard operator and sync can be deployed using kas-installer by running the [`operators/generate-kas-fleetshard-olm-bundle.sh`](https://github.com/bf2fc6cc711aee1a0c2a/kas-installer/blob/main/operators/generate-kas-fleetshard-olm-bundle.sh) script. The script requires at least the location of the kas-fleetshard repository and the version of the OLM bundle that will be generated.
+
+## Parameters
+[cols="30%,30%,40%"]
+|===
+|Parameter |Usage |Description
+
+|`--bundle-version` | Required | The version of the OLM bundle. Format is `<major>.<minor>.<micro>-<build>`.
+| `--git-url`       | Required | URL or directory path to a kas-fleetshard source code repository. When the value is a local directory, the source will be built as-is. When not a directory the repository will be cloned locally prior to building.
+|===
