@@ -1,10 +1,73 @@
-A custom build of kas-fleetshard operator and sync can be deployed using kas-installer by running the [`operators/generate-kas-fleetshard-olm-bundle.sh`](https://github.com/bf2fc6cc711aee1a0c2a/kas-installer/blob/main/operators/generate-kas-fleetshard-olm-bundle.sh) script. The script requires at least the location of the kas-fleetshard repository and the version of the OLM bundle that will be generated.
+A custom build of kas-fleetshard operator and sync can be deployed using kas-installer by running the https://github.com/bf2fc6cc711aee1a0c2a/kas-installer/blob/main/operators/generate-kas-fleetshard-olm-bundle.sh[`operators/generate-kas-fleetshard-olm-bundle.sh`] script. The script requires at least the location of the kas-fleetshard repository and the version of the OLM bundle that will be generated.
 
-## Parameters
-[cols="30%,30%,40%"]
+## Example
+[source%nowrap,shell]
+---- 
+operators/generate-kas-fleetshard-olm-bundle.sh --git-url ${HOME}/git/kas-fleetshard --bundle-version 1.0.6-1
+----
+
+## Parameter Details
+[cols="<a,<1,<1,<1a"]
 |===
-|Parameter |Usage |Description
+|Parameter |Usage |Description|Default
 
-|`--bundle-version` | Required | The version of the OLM bundle. Format is `<major>.<minor>.<micro>-<build>`.
-| `--git-url`       | Required | URL or directory path to a kas-fleetshard source code repository. When the value is a local directory, the source will be built as-is. When not a directory the repository will be cloned locally prior to building.
+| [source%nowrap]
+---- 
+--bundle-version
+----
+| Required
+| The version of the OLM bundle. Format is `<major>.<minor>.<micro>-<build>`.
+| N/A
+
+| [source%nowrap]
+---- 
+--git-url
+----
+| Required
+| URL or directory path to a kas-fleetshard source code repository. When the value is a local directory, the source will be built as-is. When not a directory the repository will be cloned locally prior to building.
+| N/A
+
+| [source%nowrap]
+---- 
+--git-ref
+----
+| Optional 
+| git branch, tag, or commit. Used when `--git-url` is not a directory path.
+| `main`
+
+| [source%nowrap]
+---- 
+--image-registry
+----
+| Optional
+| Image registry to push the generated kas-fleetshard images. 
+|`quay.io`
+
+| [source%nowrap]
+---- 
+--image-group
+---- 
+| Optional 
+| Image group/organization to push the generated kas-fleetshard images. 
+| `${USER}`
+
+| [source%nowrap]
+---- 
+--bundle-repo
+----
+| Optional 
+| Image repository name for the for the generated OLM bundle index image
+| [source%nowrap]
+---- 
+kas-fleetshard-operator-index
+----
+
+| [source%nowrap]
+---- 
+--update-config
+----
+| Optional 
+| When set, the kas-installer.env file will be updated to use the generated OLM bundle index image
+| N/A
+
 |===
