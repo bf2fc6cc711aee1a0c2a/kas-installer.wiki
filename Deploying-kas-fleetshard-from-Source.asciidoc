@@ -1,5 +1,13 @@
 A custom build of kas-fleetshard operator and sync can be deployed using kas-installer by running the https://github.com/bf2fc6cc711aee1a0c2a/kas-installer/blob/main/operators/generate-kas-fleetshard-olm-bundle.sh[`operators/generate-kas-fleetshard-olm-bundle.sh`] script. The script requires at least the location of the kas-fleetshard repository and the version of the OLM bundle that will be generated.
 
+## Required Tools
+- Git
+- JDK 11+
+- Maven
+- https://docs.openshift.com/container-platform/4.10/cli_reference/opm/cli-opm-install.html[`opm` CLI]
+- Docker or Podman
+- https://github.com/operator-framework/operator-sdk[Operator SDK] (optional, used for validation)
+
 ## Example
 [source%nowrap,shell]
 ---- 
