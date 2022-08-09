@@ -32,7 +32,7 @@ run command in x86 container. See [here](https://github.com/containers/podman/is
 ## Creating a new Kafka image
 1. run an image in the container with RHOSAK Kafka image
 ```
-podman run -it quay.io/mk-ci-cd/kafka-30@sha256:832a1a80a9cd1a36eceb98fa331e3f450de8f9137d02490dce1df3e5ce23eb9b /bin/bash
+podman run --rm -it quay.io/osd-addons/rhosak-kafka@sha256:351a884521721b93ed24e5b41d5dbb11ccea6b00100acfc7c5f098aaad240913 /bin/bash
 ```
 2. get the above container ID
 ```
