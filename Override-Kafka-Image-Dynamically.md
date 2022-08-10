@@ -32,20 +32,19 @@ run command in x86 container. See [here](https://github.com/containers/podman/is
 ## Creating a new Kafka image
 1. run an image in the container with RHOSAK Kafka image
 ```
-podman run --rm -it quay.io/osd-addons/rhosak-kafka@sha256:351a884521721b93ed24e5b41d5dbb11ccea6b00100acfc7c5f098aaad240913 /bin/bash
+podman run -l role=build-kafka --rm -it quay.io/osd-addons/rhosak-kafka@sha256:351a884521721b93ed24e5b41d5dbb11ccea6b00100acfc7c5f098aaad240913 /bin/bash 
 ```
 2. get the above container ID
 ```
-podman ps --all | grep mk-ci-cd
+CONTAINER_ID=$(podman ps --sort names --filter label='role=build-kafka' --format '{{.ID}}') 
 ```
 3. replace the jar in the container with the testing one
 ```
-podman cp target/kafka-quotas-plugin.jar CONTAINER_ID:/opt/kafka/libs/
+podman cp target/kafka-quotas-plugin.jar ${CONTAINER_ID}:/opt/kafka/libs/
 ```
 4. commit the change to a new image
 ```
-> podman container commit CONTAIN_ID
-NEW_IMAGE_ID
+NEW_IMAGE_ID=$(podman container commit ${CONTAINER_ID})
 ```
 5. tag the image
 ```
