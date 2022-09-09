@@ -1,6 +1,6 @@
 # Common errors
 
-## No `managedkafkaagents/managed-agent`
+## No `managedkafkaagents/managed-agent` when running `kas-installer.sh`
 Error
 ```
 Waiting until ManagedKafkaAgents/managed-agent CR is ready
