@@ -12,6 +12,7 @@ error: timed out waiting for the condition on managedkafkaagents/managed-agent
 1. Errors in `kas-fleetshard-sync`
 
 1. Observability stack not installed.
+
 Look for errors in the observability namespace:
 ```
 oc project managed-application-services-observability
@@ -23,9 +24,12 @@ For example
 ```
 Solution: Check the `OBSERVABILITY_CONFIG_ACCESS_TOKEN`, `OBSERVABILITY_CONFIG_REPO` and `OBSERVABILITY_CONFIG_TAG` installer vars are valid. GitHub access tokens default to 30day expiry so always worth validating the token.
 
-2. Errors in `kas-fleetshard-sync`
+2. Errors in `kas-fleetshard-sync`.
+
 Look for errors in the `redhat-kas-fleetshard-operator` namespace
 ```
  oc project redhat-kas-fleetshard-operator
+ oc logs -f -l name=kas-fleetshard-sync
+ oc logs -f -l name=kas-fleetshard-operator
 ```
 
