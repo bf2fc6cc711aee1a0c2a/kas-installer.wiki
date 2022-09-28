@@ -30,27 +30,25 @@ run command in x86 container. See [here](https://github.com/containers/podman/is
 4. The targeting jar file is ready. ex: `kafka-quotas-plugin.jar`, `group-authorizer.jar`, ...
 
 ## Creating a new Kafka image
-1. run an image in the container with RHOSAK Kafka image
+In this example we will override the kas-broker-plugins jars in the RHOSAK Kafka image
+
+1. Determine the current rhosak kafka image version
+If you have an oc cluster running:
+`oc describe pod my-kafka-kafka-0 -n yourkafkanamespace | grep -i image`
+
+2. create a Dockerfile in the kas-broker-plugins repository that you have cloned locally
 ```
-podman run -l role=build-kafka --rm -it quay.io/osd-addons/rhosak-kafka@sha256:351a884521721b93ed24e5b41d5dbb11ccea6b00100acfc7c5f098aaad240913 /bin/bash 
+FROM ${image-from-step-1}
+USER root
+RUN rm /opt/kafka/libs/kas-broker-plugins*
+USER strimzi
+COPY target/kas-broker-plugins.jar /opt/kafka/libs/
 ```
-2. get the above container ID
+3. build the docker image
 ```
-CONTAINER_ID=$(podman ps --sort names --filter label='role=build-kafka' --format '{{.ID}}') 
+podman build . -t quay.io/lukchen/kafka:rhosak
 ```
-3. replace the jar in the container with the testing one
-```
-podman cp target/kafka-quotas-plugin.jar ${CONTAINER_ID}:/opt/kafka/libs/
-```
-4. commit the change to a new image
-```
-NEW_IMAGE_ID=$(podman container commit ${CONTAINER_ID})
-```
-5. tag the image
-```
-podman tag NEW_IMAGE_ID quay.io/lukchen/kafka:rhosak
-```
-6. push the image (you might need to login to quay.io first)
+4. push the image (you might need to login to quay.io first)
 ```
 podman login quay.io
 podman push quay.io/lukchen/kafka:rhosak
