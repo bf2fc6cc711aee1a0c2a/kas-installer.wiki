@@ -34,7 +34,9 @@ In this example we will override the kas-broker-plugins jars in the RHOSAK Kafka
 
 1. Determine the current rhosak kafka image version
 If you have an oc cluster running:
-`oc get pod my-kafka-kafka-0 -n ${your kafka namespace here} -ojson | jq '.spec.containers[] | select(.name == "kafka") | .image' -r`
+``` shell
+oc get pod my-kafka-kafka-0 -n ${your kafka namespace here} -ojson | jq '.spec.containers[] | select(.name == "kafka") | .image' -r
+```
 
 2. create a Dockerfile in the kas-broker-plugins repository that you have cloned locally
 ```
