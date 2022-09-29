@@ -54,7 +54,7 @@ podman build . -t quay.io/lukchen/kafka:rhosak
 ```
 podman login quay.io
 podman push quay.io/lukchen/kafka:rhosak
-IMAGE_HASH_IN_QUAY
+IMAGE_HASH_IN_QUAY=$(podman inspect --format='{{index .RepoDigests 0}}' quay.io/lukchen/kafka:rhosak)
 ```
 
 ## Overriding the kafka image
