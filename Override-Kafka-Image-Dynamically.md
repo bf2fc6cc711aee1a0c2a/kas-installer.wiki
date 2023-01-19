@@ -72,6 +72,10 @@ spec:
     - name: IMAGE_KAFKA
       value: quay.io/lukchen/kafka@sha256:IMAGE_HASH_IN_QUAY
 ```
+if it's got reverted, try editing CSV
+```
+oc edit csv -n redhat-kas-fleetshard-operator-qe  kas-fleetshard-operator.v1.0.14
+```
 
 The zk and kafka pods should have rolling update now
 
