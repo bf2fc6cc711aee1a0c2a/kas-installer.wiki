@@ -9,23 +9,22 @@ A custom build of kas-fleetshard operator and sync can be deployed using kas-ins
 - https://github.com/operator-framework/operator-sdk[Operator SDK] (optional, used for validation)
 
 ## Example
+The following example will generate an OLM bundle and index, overriding the operator CSV's display name using the `--patch-file` option.
 [source%nowrap,shell]
 ---- 
-operators/generate-kas-fleetshard-olm-bundle.sh --git-url ${HOME}/git/kas-fleetshard --bundle-version 1.0.6-1
+cat '[{
+  "op": "add",
+  "path": "/spec/displayName",
+  "value": "My Custom KAS Fleetshard Operator"
+}]' > bundle-patch.json
+
+operators/generate-kas-fleetshard-olm-bundle.sh --git-url ${HOME}/git/kas-fleetshard --bundle-version 1.0.20-1 --patch-file bundle-patch.json
 ----
 
 ## Parameter Details
 [cols="<a,<1,<1,<1a"]
 |===
 |Parameter |Usage |Description|Default
-
-| [source%nowrap]
----- 
---bundle-version
-----
-| Required
-| The version of the OLM bundle. Format is `<major>.<minor>.<micro>-<build>`.
-| N/A
 
 | [source%nowrap]
 ---- 
@@ -72,10 +71,35 @@ kas-fleetshard-operator-index
 
 | [source%nowrap]
 ---- 
+--bundle-version
+----
+| Required
+| The version of the OLM bundle. Format is `<major>.<minor>.<micro>-<build>`.
+| N/A
+
+| [source%nowrap]
+---- 
 --update-config
 ----
 | Optional 
 | When set, the kas-installer.env file will be updated to use the generated OLM bundle index image
+| N/A
+
+| [source%nowrap]
+---- 
+--build-engine
+----
+| Optional 
+| Tool for build container images. Examples: buildah, docker, podman.
+| `docker`
+
+
+| [source%nowrap]
+---- 
+--patch-file
+----
+| Optional 
+| JSON patch file to be applied to the kas-fleetshard operator's OLM ClusterServiceVersion after all defaults have been generated.
 | N/A
 
 |===
